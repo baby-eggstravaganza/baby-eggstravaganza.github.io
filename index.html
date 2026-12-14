@@ -512,6 +512,187 @@ function retryArtwork(img) {
 }
 </script>
 
+
+<!-- SOCIAL MEDIA SHARING PREVIEW -->
+
+<meta name="description" content="Join Steve and Bridgette for a Yoshi-themed baby shower on January 24, 2027, from 2 PM to 5 PM at Steele Indian School Park.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bridgette's Baby Egg-stravaganza!">
+<meta property="og:description" content="Our greatest adventure is about to hatch! Join us as we celebrate Player 3. Sunday, January 24, 2027 | 2 PM - 5 PM.">
+<meta property="og:url" content="https://baby-eggstravaganza.github.io/">
+<meta property="og:image" content="https://baby-eggstravaganza.github.io/Bridgette%E2%80%99s%20Baby%20Egg-stravaganza.png">
+<meta property="og:image:alt" content="Steve and Bridgette's illustrated Yoshi-themed baby shower banner">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="canonical" href="https://baby-eggstravaganza.github.io/">
+
+<!-- YOSHI EGG BROWSER ICON -->
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3C18 3 7 28 7 42a25 19 0 0 0 50 0C57 28 46 3 32 3Z' fill='white' stroke='%23185c23' stroke-width='3'/%3E%3Ccircle cx='23' cy='22' r='9' fill='%2356c92d'/%3E%3Ccircle cx='45' cy='39' r='10' fill='%2356c92d'/%3E%3Ccircle cx='22' cy='51' r='8' fill='%2356c92d'/%3E%3C/svg%3E">
+
+<!-- FINAL DESIGN IMPROVEMENTS -->
+
+<style>
+
+.hero {
+    background: linear-gradient(
+        #078fea,
+        #41bdf1 55%,
+        #249c24
+    );
+}
+
+.hero-banner {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(52vh, 500px);
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.hero-info {
+    padding: 20px 15px;
+}
+
+.hero-info h1 {
+    font-size: clamp(25px, 4vw, 38px);
+}
+
+.calendar-options {
+    margin-top: 14px;
+}
+
+.calendar-options .button {
+    font-size: 15px;
+    padding: 10px 18px;
+}
+
+.button-yellow {
+    background: linear-gradient(#ffec71, #ffc400);
+    color: #66380e;
+    border-color: #a76523;
+    box-shadow: 0 5px #a76523;
+    text-shadow: none;
+}
+
+@media (max-width: 750px) {
+
+    .hero-banner {
+        width: 100%;
+        max-height: none;
+    }
+
+    .hero-info {
+        padding: 20px 12px;
+    }
+
+    .hero-info p {
+        font-size: 16px;
+    }
+
+    .hero-info .button {
+        font-size: 15px;
+        padding: 11px 16px;
+    }
+
+    .calendar-options .button {
+        font-size: 13px;
+    }
+
+    .clock {
+        gap: 6px;
+    }
+
+    .time-box {
+        border-width: 3px;
+    }
+}
+
+</style>
+
+<!-- ADD TO CALENDAR BUTTONS -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const heroInfo = document.querySelector(".hero-info");
+
+    if (!heroInfo) return;
+
+    const calendarOptions = document.createElement("div");
+
+    calendarOptions.className = "calendar-options";
+
+    const googleCalendar = document.createElement("a");
+
+    const calendarUrl = new URL(
+        "https://calendar.google.com/calendar/render"
+    );
+
+    calendarUrl.search = new URLSearchParams({
+        action: "TEMPLATE",
+        text: "Bridgette's Baby Egg-stravaganza!",
+        dates: "20270124T210000Z/20270125T000000Z",
+        ctz: "America/Phoenix",
+        details: "Join Steve and Bridgette as we celebrate Player 3! Event information: https://baby-eggstravaganza.github.io/",
+        location: "Steele Indian School Park, Bird Lake Ramadas W1, W2 and W3, Phoenix, AZ"
+    }).toString();
+
+    googleCalendar.href = calendarUrl.toString();
+    googleCalendar.className = "button button-yellow";
+    googleCalendar.target = "_blank";
+    googleCalendar.rel = "noopener";
+    googleCalendar.textContent = "📅 Google Calendar";
+
+    const calendarFile = document.createElement("a");
+
+    const stamp = new Date().toISOString()
+        .replace(/[-:]/g, "")
+        .replace(/\.\d{3}/, "");
+
+    const calendarData = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Baby Egg-stravaganza//EN",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        "UID:baby-eggstravaganza-20270124@baby-eggstravaganza.github.io",
+        "DTSTAMP:" + stamp,
+        "DTSTART:20270124T210000Z",
+        "DTEND:20270125T000000Z",
+        "SUMMARY:Bridgette's Baby Egg-stravaganza!",
+        "LOCATION:Steele Indian School Park\\, Bird Lake Ramadas W1\\, W2 and W3",
+        "DESCRIPTION:Celebrate Player 3!\\nhttps://baby-eggstravaganza.github.io/",
+        "END:VEVENT",
+        "END:VCALENDAR",
+        ""
+    ].join("\r\n");
+
+    calendarFile.href =
+        "data:text/calendar;charset=utf-8," +
+        encodeURIComponent(calendarData);
+
+    calendarFile.download = "Baby-Eggstravaganza.ics";
+
+    calendarFile.className = "button button-blue";
+
+    calendarFile.textContent = "📅 Apple / Outlook Calendar";
+
+    calendarOptions.appendChild(googleCalendar);
+    calendarOptions.appendChild(calendarFile);
+
+    heroInfo.appendChild(calendarOptions);
+
+});
+
+</script>
+
+<!-- END FINAL DESIGN IMPROVEMENTS -->
 </head>
 
 <body>
