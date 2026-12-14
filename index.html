@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#286338">
+<title>Bridgette's Baby Egg-stravaganza!</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #254c32;
+    background: #fffbee;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fffbee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 18px 5%;
+    border-bottom: 3px solid #d5e8b8;
+}
+
+header a {
+    color: #286338;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #80bd45;
+}
+
+.hero {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        #a9e7fa,
+        #eaf9ff 65%,
+        #b5df83 65%
+    );
+    padding: 65px 20px 85px;
+}
+
+.hero:before,
+.hero:after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    width: 55%;
+    height: 230px;
+    border-radius: 50%;
+    background: #79bb59;
+    z-index: 0;
+}
+
+.hero:before {
+    left: -10%;
+}
+
+.hero:after {
+    right: -10%;
+    background: #98cc65;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 78px);
+    line-height: 1.04;
+    margin: 15px auto;
+    max-width: 850px;
+    color: #286338;
+    text-shadow: 3px 3px white;
+}
+
+h2 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin: 0 0 15px;
+}
+
+p {
+    line-height: 1.65;
+}
+
+.eggs {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin: 30px;
+}
+
+.egg {
+    width: 65px;
+    height: 85px;
+    border: 3px solid #397744;
+    border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+    background:
+        radial-gradient(ellipse at 26% 30%, #75bc4b 0 17%, transparent 19%),
+        radial-gradient(ellipse at 79% 60%, #75bc4b 0 20%, transparent 22%),
+        radial-gradient(ellipse at 24% 88%, #75bc4b 0 15%, transparent 17%),
+        #fffef7;
+    animation: bob 3s ease-in-out infinite;
+}
+
+.egg:nth-child(2) {
+    animation-delay: -1s;
+    filter: hue-rotate(45deg);
+}
+
+.egg:nth-child(3) {
+    animation-delay: -2s;
+    filter: hue-rotate(-65deg);
+}
+
+@keyframes bob {
+    50% {
+        transform: translateY(-12px) rotate(7deg);
+    }
+}
+
+.button {
+    display: inline-block;
+    background: #286338;
+    color: white;
+    padding: 13px 23px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border: 0;
+    box-shadow: 0 4px #164325;
+    margin: 5px;
+}
+
+.button:hover {
+    background: #397d45;
+    transform: translateY(-2px);
+}
+
+.pending {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #f1eddf;
+    border-radius: 20px;
+    color: #58604b;
+    font-weight: bold;
+}
+
+.count {
+    background: #286338;
+    color: white;
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.clock {
+    display: flex;
+    justify-content: center;
+    gap: clamp(10px, 5vw, 45px);
+    margin-top: 15px;
+}
+
+.clock strong {
+    display: block;
+    font-size: clamp(25px, 5vw, 45px);
+}
+
+.clock small {
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+section {
+    scroll-margin-top: 100px;
+    margin: 30px 0;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border: 2px solid #dce8c9;
+    border-radius: 24px;
+    box-shadow: 0 5px #e5eacf;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(240px, 1fr)
+    );
+    gap: 18px;
+}
+
+.icon {
+    font-size: 36px;
+}
+
+.center {
+    text-align: center;
+}
+
+.art {
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    margin: 12px 0;
+}
+
+.art[hidden] {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    background: #286338;
+    color: white;
+    padding: 35px 20px;
+}
+
+details {
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+@media (max-width: 540px) {
+    header {
+        position: static;
+        gap: 12px;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    .hero {
+        padding-top: 35px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WEBSITE NAVIGATION -->
+
+<header>
+    <a href="#home">🥚 Baby Egg-stravaganza</a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#details">Event Details</a>
+        <a href="#rsvp">RSVP</a>
+        <a href="#gifts">Gifts & Raffle</a>
+        <a href="#food">Food</a>
+        <a href="#updates">Updates</a>
+        <a href="#faq">FAQ</a>
+    </nav>
+</header>
+
+<!-- WELCOME SECTION -->
+
+<div class="hero" id="home">
+
+    <div class="eyebrow">
+        ★ A NEW PLAYER IS JOINING THE GAME ★
+    </div>
+
+    <div class="eggs" aria-hidden="true">
+        <span class="egg"></span>
+        <span class="egg"></span>
+        <span class="egg"></span>
+    </div>
+
+    <h1>
+        Bridgette's Baby<br>
+        Egg-stravaganza!
+    </h1>
+
+    <p>
+        Our greatest adventure is about to hatch!<br>
+        Come celebrate with us as we prepare
+        to welcome our newest little player.
+    </p>
+
+    <p>
+        <b>Sunday, January 24, 2027 | 2–5 PM</b>
+    </p>
+
+    <a class="button" href="#rsvp">
+        Join the Adventure!
+    </a>
+
+    <a class="button" href="#details">
+        Event Information
+    </a>
+
+</div>
+
+<!-- LIVE COUNTDOWN -->
+
+<div class="count">
+
+    <b>COUNTDOWN TO THE EGG-STRAVAGANZA</b>
+
+    <div class="clock" id="clock">
+
+        <div>
+            <strong id="days">00</strong>
+            <small>Days</small>
+        </div>
+
+        <div>
+            <strong id="hours">00</strong>
+            <small>Hours</small>
+        </div>
+
+        <div>
+            <strong id="minutes">00</strong>
+            <small>Minutes</small>
+        </div>
+
+        <div>
+            <strong id="seconds">00</strong>
+            <small>Seconds</small>
+        </div>
+
+    </div>
+</div>
+
+<main>
+
+<!-- EVENT INFORMATION -->
+
+<section class="panel center" id="details">
+
+    <h2>📍 The Adventure Begins Here</h2>
+
+    <img class="art"
+         src="images/welcome.jpg"
+         alt="Baby shower welcome artwork"
+         hidden
+         onload="this.hidden=false">
+
+    <p>
+        <b>Sunday, January 24, 2027</b><br>
+        2:00 PM – 5:00 PM<br>
+        Arizona Time
+    </p>
+
+    <h3>Steele Indian School Park</h3>
+
+    <p>
+        Bird Lake<br>
+        Ramadas W1, W2 & W3<br>
+        Phoenix, Arizona
+    </p>
+
+    <a class="button"
+       href="https://www.google.com/maps/search/?api=1&query=Steele+Indian+School+Park+Phoenix+Arizona"
+       target="_blank"
+       rel="noopener">
+        Get Directions
+    </a>
+
+</section>
+
+<!-- RSVP SECTION -->
+
+<section class="panel center" id="rsvp">
+
+    <h2>💌 Join Our Adventure!</h2>
+
+    <p>
+        Please complete our guest information form
+        so we can get an accurate head count,
+        prepare enough food, and send out
+        official electronic invitations.
+    </p>
+
+    <span class="pending" data-link="rsvp">
+        RSVP Link Coming Soon
+    </span>
+
+</section>
+
+<!-- GIFTS AND ACTIVITIES -->
+
+<section id="gifts">
+
+    <h2 class="center">
+        Power-Ups for Our Little Player
+    </h2>
+
+    <div class="grid">
+
+        <article class="panel">
+
+            <div class="icon">🎁</div>
+
+            <h3>Baby Registry</h3>
+
+            <p>
+                Explore our baby registry and help
+                us prepare for our newest adventure.
+            </p>
+
+            <span class="pending" data-link="registry">
+                Registry Link Coming Soon
+            </span>
+
+        </article>
+
+        <article class="panel">
+
+            <div class="icon">🎟️</div>
+
+            <h3>Diaper & Wipes Raffle</h3>
+
+            <img class="art"
+                 src="images/raffle.jpg"
+                 alt="Diaper and wipes raffle"
+                 hidden
+                 onload="this.hidden=false">
+
+            <p>
+                Bring diapers or baby wipes
+                to participate in our special raffle
+                for a chance to win some fun prizes!
+            </p>
+
+            <p>
+                Participation is completely optional.
+                Full raffle ticket details coming soon.
+            </p>
+
+        </article>
+
+        <article class="panel">
+
+            <div class="icon">📚</div>
+
+            <h3>Books Instead of Cards</h3>
+
+            <img class="art"
+                 src="images/books.jpg"
+                 alt="Books instead of cards"
+                 hidden
+                 onload="this.hidden=false">
+
+            <p>
+                Instead of a traditional greeting
+                card, we would love for you to
+                bring a children's book.
+            </p>
+
+            <p>
+                Sign your name and leave a special
+                message inside so our little one
+                will always know who it came from.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- FOOD MENU -->
+
+<section class="panel center" id="food">
+
+    <h2>🍕 Fuel for the Adventure!</h2>
+
+    <img class="art"
+         src="images/food.jpg"
+         alt="Baby shower food menu"
+         hidden
+         onload="this.hidden=false">
+
+    <p>
+        Even little adventurers need to refuel!
+        Here's what we'll be serving.
+    </p>
+
+    <div class="grid">
+
+        <div>
+            <div class="icon">🍕</div>
+            <h3>Little Caesars Pizza</h3>
+        </div>
+
+        <div>
+            <div class="icon">🥗</div>
+            <h3>Caesar Salad</h3>
+        </div>
+
+        <div>
+            <div class="icon">🥢</div>
+            <h3>Lumpia</h3>
+            <p>With sweet and sour dipping sauce</p>
+        </div>
+
+        <div>
+            <div class="icon">🧁</div>
+            <h3>Sweet Treats</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FACEBOOK GROUP -->
+
+<section class="panel center" id="updates">
+
+    <h2>👥 Stay in the Loop!</h2>
+
+    <p>
+        Join our official baby shower Facebook group
+        for announcements, reminders, graphics,
+        and important event updates.
+    </p>
+
+    <span class="pending" data-link="facebook">
+        Facebook Group Link Coming Soon
+    </span>
+
+</section>
+
+<!-- FREQUENTLY ASKED QUESTIONS -->
+
+<section class="panel" id="faq">
+
+    <h2>❓ Frequently Asked Questions</h2>
+
+    <details>
+        <summary>Do I need to RSVP?</summary>
+        <p>
+            Yes, please complete our guest information
+            form so we can plan accordingly.
+        </p>
+    </details>
+
+    <details>
+        <summary>Do I have to bring diapers or gifts?</summary>
+        <p>
+            No! Gifts and raffle participation
+            are completely optional.
+        </p>
+    </details>
+
+    <details>
+        <summary>Where exactly is the baby shower?</summary>
+        <p>
+            Steele Indian School Park,
+            by Bird Lake at Ramadas W1, W2 and W3.
+        </p>
+    </details>
+
+    <details>
+        <summary>What is the baby shower theme?</summary>
+        <p>
+            Yoshi and Nintendo! We're celebrating
+            the arrival of our newest little player.
+        </p>
+    </details>
+
+    <details>
+        <summary>Where can I find event updates?</summary>
+        <p>
+            Check this website and our official
+            Facebook baby shower group.
+        </p>
+    </details>
+
+</section>
+
+</main>
+
+<!-- WEBSITE FOOTER -->
+
+<footer>
+
+    <h3>🥚 Our Greatest Adventure Awaits! 🥚</h3>
+
+    <p>
+        Thank you for celebrating this special
+        milestone with our family.
+    </p>
+
+    <p>
+        Made with love by Steve & Bridgette 💚
+    </p>
+
+    <small>
+        Bridgette's Baby Egg-stravaganza | 2027
+    </small>
+
+</footer>
+
+<script>
+
+// OFFICIAL WEBSITE LINKS
+
+const links = {
+    rsvp: "",
+    registry: "",
+    facebook: ""
+};
+
+const labels = {
+    rsvp: "Complete the RSVP Form",
+    registry: "View Our Baby Registry",
+    facebook: "Join Our Facebook Group"
+};
+
+document.querySelectorAll("[data-link]").forEach(el => {
+
+    const key = el.dataset.link;
+
+    if (links[key] && links[key].startsWith("https://")) {
+
+        const a = document.createElement("a");
+
+        a.href = links[key];
+        a.className = "button";
+        a.textContent = labels[key];
+        a.target = "_blank";
+        a.rel = "noopener";
+
+        el.replaceWith(a);
+    }
+
+});
+
+// LIVE COUNTDOWN TIMER
+
+const target = new Date(
+    "2027-01-24T14:00:00-07:00"
+).getTime();
+
+function countdown() {
+
+    const distance = target - Date.now();
+
+    if (distance <= 0) {
+        document.getElementById("clock").textContent =
+            "Celebration Day Has Arrived!";
+        return;
+    }
+
+    const seconds = Math.floor(distance / 1000);
+
+    const values = {
+        days: Math.floor(seconds / 86400),
+        hours: Math.floor(seconds / 3600) % 24,
+        minutes: Math.floor(seconds / 60) % 60,
+        seconds: seconds % 60
+    };
+
+    Object.keys(values).forEach(key => {
+        document.getElementById(key).textContent =
+            String(values[key]).padStart(2, "0");
+    });
+
+}
+
+countdown();
+
+setInterval(countdown, 1000);
+
+</script>
+
+</body>
+</html>
